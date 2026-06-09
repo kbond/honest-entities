@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ConferenceTalk{% endblock %}
+
+{% block body %}
+    <h1>ConferenceTalk</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ conference_talk.id }}</td>
+            </tr>
+            <tr>
+                <th>Title</th>
+                <td>{{ conference_talk.title }}</td>
+            </tr>
+            <tr>
+                <th>Abstract</th>
+                <td>{{ conference_talk.abstract }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_conference_talk_index') }}">back to list</a>
+
+    <a href="{{ path('app_conference_talk_edit', {'id': conference_talk.id}) }}">edit</a>
+
+    {{ include('conference_talk/_delete_form.html.twig') }}
+{% endblock %}

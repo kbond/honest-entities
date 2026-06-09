@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit ConferenceTalk{% endblock %}
+
+{% block body %}
+    <h1>Edit ConferenceTalk</h1>
+
+    {{ include('conference_talk/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_conference_talk_index') }}">back to list</a>
+
+    {{ include('conference_talk/_delete_form.html.twig') }}
+{% endblock %}

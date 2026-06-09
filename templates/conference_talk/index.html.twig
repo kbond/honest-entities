@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ConferenceTalk index{% endblock %}
+
+{% block body %}
+    <h1>ConferenceTalk index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Abstract</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for conference_talk in conference_talks %}
+            <tr>
+                <td>{{ conference_talk.id }}</td>
+                <td>{{ conference_talk.title }}</td>
+                <td>{{ conference_talk.abstract }}</td>
+                <td>
+                    <a href="{{ path('app_conference_talk_show', {'id': conference_talk.id}) }}">show</a>
+                    <a href="{{ path('app_conference_talk_edit', {'id': conference_talk.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_conference_talk_new') }}">Create new</a>
+{% endblock %}
