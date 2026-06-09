@@ -21,8 +21,8 @@
                 <td>{{ conference_talk.title }}</td>
                 <td>{{ conference_talk.abstract }}</td>
                 <td>
-                    <a href="{{ path('app_conference_talk_show', {'id': conference_talk.id}) }}">show</a>
-                    <a href="{{ path('app_conference_talk_edit', {'id': conference_talk.id}) }}">edit</a>
+                    <a href="{{ path('conference_talk_show', {'id': conference_talk.id}) }}">show</a>
+                    <a href="{{ path('conference_talk_edit', {'id': conference_talk.id}) }}">edit</a>
                 </td>
             </tr>
         {% else %}
@@ -33,5 +33,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_conference_talk_new') }}">Create new</a>
+    <a href="{{ path('conference_talk_new') }}">Create new</a>
 {% endblock %}
