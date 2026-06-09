@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Dto\ConferenceTalkDto;
 use App\Entity\ConferenceTalk;
 use App\Form\ConferenceTalkType;
 use App\Repository\ConferenceTalkRepository;
@@ -9,6 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/conference-talk')]
@@ -26,12 +28,15 @@ final class ConferenceTalkController extends AbstractController
     public function new(
         Request $request,
         EntityManagerInterface $em,
+        ObjectMapperInterface $objectMapper,
     ): Response {
-        $conferenceTalk = new ConferenceTalk();
-        $form = $this->createForm(ConferenceTalkType::class, $conferenceTalk);
+        $dto = new ConferenceTalkDto();
+        $form = $this->createForm(ConferenceTalkType::class, $dto);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $conferenceTalk = $objectMapper->map($dto, ConferenceTalk::class);
+
             $em->persist($conferenceTalk);
             $em->flush();
 
@@ -39,7 +44,7 @@ final class ConferenceTalkController extends AbstractController
         }
 
         return $this->render('conference_talk/new.html.twig', [
-            'conference_talk' => $conferenceTalk,
+            'conference_talk' => $dto,
             'form' => $form,
         ]);
     }
@@ -57,11 +62,14 @@ final class ConferenceTalkController extends AbstractController
         Request $request,
         ConferenceTalk $conferenceTalk,
         EntityManagerInterface $em,
+        ObjectMapperInterface $objectMapper,
     ): Response {
-        $form = $this->createForm(ConferenceTalkType::class, $conferenceTalk);
+        $dto = $objectMapper->map($conferenceTalk, ConferenceTalkDto::class);
+        $form = $this->createForm(ConferenceTalkType::class, $dto);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $objectMapper->map($dto, $conferenceTalk);
             $em->flush();
 
             return $this->redirectToRoute('conference_talk_index', [], Response::HTTP_SEE_OTHER);

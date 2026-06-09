@@ -1,0 +1,14 @@
+<?php
+
+namespace App\Dto;
+
+use Symfony\Component\Validator\Constraints as Assert;
+
+final class ConferenceTalkDto
+{
+    #[Assert\NotBlank]
+    #[Assert\Length(max: 255)]
+    public ?string $title = null;
+
+    public ?string $abstract = null;
+}

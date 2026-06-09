@@ -5,10 +5,9 @@ namespace App\Entity;
 use App\Repository\ConferenceTalkRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ConferenceTalkRepository::class)]
-class ConferenceTalk
+final class ConferenceTalk
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -16,24 +15,27 @@ class ConferenceTalk
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank]
-    #[Assert\Length(max: 255)]
-    private ?string $title = null;
+    private string $title;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $abstract = null;
+
+    public function __construct(string $title)
+    {
+        $this->title = $title;
+    }
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getTitle(): ?string
+    public function getTitle(): string
     {
         return $this->title;
     }
 
-    public function setTitle(?string $title): static
+    public function setTitle(string $title): static
     {
         $this->title = $title;
 

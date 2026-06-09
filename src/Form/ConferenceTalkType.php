@@ -2,7 +2,7 @@
 
 namespace App\Form;
 
-use App\Entity\ConferenceTalk;
+use App\Dto\ConferenceTalkDto;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -20,7 +20,7 @@ class ConferenceTalkType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'data_class' => ConferenceTalk::class,
+            'data_class' => ConferenceTalkDto::class,
         ]);
     }
 }
